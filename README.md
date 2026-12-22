@@ -8,3 +8,6 @@ This is a Wizard-of-Oz MVP: all screens and rules work, while other users and th
 Data stays in the browser (localStorage). Verification code in the prototype: 4821.
 
 Research panel for user tests: Profile → Research panel (or `#research`).
+
+Price question (v1.3): each request asks what the student would pay for the lesson. Helpers see it, nothing is charged,
+and the research panel shows the median and the share willing to pay each price.

@@ -343,14 +343,14 @@ const HELPERS=[
   bio:'New helper. Linear algebra is my thing.',revs:[]}
 ];
 const DEMO_REQS=[
- {id:'r101',course:'algo',topic:'Dynamic programming: how to choose the state',details:'I get Fibonacci, but I get lost on knapsack. I want someone to walk me through how to pick dp[i][w] on a small example.',when:{kind:'slot',off:0,from:'19:00',to:'20:00'},format:'online',lang:['ru','en'],priority:'standard',anon:true,who:'2nd-year student',tg:'@dp_learner',agoMin:25},
- {id:'r103',course:'db',topic:'2NF vs 3NF normalization',details:'I can’t see the difference between a partial and a transitive dependency.',when:{kind:'asap'},format:'online',lang:['en'],priority:'express',anon:true,who:'3rd-year student',tg:'@norm_form',agoMin:12},
- {id:'r107',course:'web',topic:'Flexbox vs grid for a card layout',details:'My cards don’t wrap properly on mobile. I want to understand the idea, not get code written for me.',when:{kind:'asap'},format:'online',lang:['ru','en'],priority:'standard',anon:false,who:'Sabina A., 2nd year',tg:'@sabina_a',agoMin:8},
- {id:'r106',course:'discrete',topic:'Strong induction proofs',details:'How is it different from regular induction? I need one worked example.',when:{kind:'slot',off:0,from:'17:00',to:'17:30'},format:'campus',lang:['en'],priority:'standard',anon:false,who:'Askar T., 1st year',tg:'@askar_t',agoMin:40},
- {id:'r102',course:'calc',topic:'L’Hôpital’s rule: when can I use it?',details:'Confused about 0/0 versus other indeterminate forms. Midterm on Thursday.',when:{kind:'slot',off:1,from:'14:00',to:'14:45'},format:'campus',lang:['kz','ru'],priority:'standard',anon:false,who:'Erkebulan S., 1st year',tg:'@erkebulan_s',agoMin:70},
- {id:'r104',course:'oop',topic:'Interfaces vs abstract classes in Java',details:'When should I use which? The lecture examples didn’t help.',when:{kind:'slot',off:1,from:'16:00',to:'16:30'},format:'campus',lang:['ru','en'],priority:'standard',anon:false,who:'Kamila R., 2nd year',tg:'@kamila_r',agoMin:180},
- {id:'r105',course:'prob',topic:'Bayes’ theorem word problems',details:'I mix up P(A|B) and P(B|A) when I read a problem.',when:{kind:'slot',off:2,from:'18:00',to:'19:00'},format:'online',lang:['kz','ru','en'],priority:'standard',anon:true,who:'1st-year student',tg:'@bayes_help',agoMin:300},
- {id:'r108',course:'linalg',topic:'Eigenvectors: what do they mean geometrically?',details:'I can compute them but have no picture in my head.',when:{kind:'slot',off:1,from:'11:00',to:'12:00'},format:'online',lang:['en'],priority:'standard',anon:true,who:'2nd-year student',tg:'@eigen_q',agoMin:400}
+ {id:'r101',offer:1000,course:'algo',topic:'Dynamic programming: how to choose the state',details:'I get Fibonacci, but I get lost on knapsack. I want someone to walk me through how to pick dp[i][w] on a small example.',when:{kind:'slot',off:0,from:'19:00',to:'20:00'},format:'online',lang:['ru','en'],priority:'standard',anon:true,who:'2nd-year student',tg:'@dp_learner',agoMin:25},
+ {id:'r103',offer:0,course:'db',topic:'2NF vs 3NF normalization',details:'I can’t see the difference between a partial and a transitive dependency.',when:{kind:'asap'},format:'online',lang:['en'],priority:'express',anon:true,who:'3rd-year student',tg:'@norm_form',agoMin:12},
+ {id:'r107',offer:1500,course:'web',topic:'Flexbox vs grid for a card layout',details:'My cards don’t wrap properly on mobile. I want to understand the idea, not get code written for me.',when:{kind:'asap'},format:'online',lang:['ru','en'],priority:'standard',anon:false,who:'Sabina A., 2nd year',tg:'@sabina_a',agoMin:8},
+ {id:'r106',offer:500,course:'discrete',topic:'Strong induction proofs',details:'How is it different from regular induction? I need one worked example.',when:{kind:'slot',off:0,from:'17:00',to:'17:30'},format:'campus',lang:['en'],priority:'standard',anon:false,who:'Askar T., 1st year',tg:'@askar_t',agoMin:40},
+ {id:'r102',offer:0,course:'calc',topic:'L’Hôpital’s rule: when can I use it?',details:'Confused about 0/0 versus other indeterminate forms. Midterm on Thursday.',when:{kind:'slot',off:1,from:'14:00',to:'14:45'},format:'campus',lang:['kz','ru'],priority:'standard',anon:false,who:'Erkebulan S., 1st year',tg:'@erkebulan_s',agoMin:70},
+ {id:'r104',offer:1000,course:'oop',topic:'Interfaces vs abstract classes in Java',details:'When should I use which? The lecture examples didn’t help.',when:{kind:'slot',off:1,from:'16:00',to:'16:30'},format:'campus',lang:['ru','en'],priority:'standard',anon:false,who:'Kamila R., 2nd year',tg:'@kamila_r',agoMin:180},
+ {id:'r105',offer:2000,course:'prob',topic:'Bayes’ theorem word problems',details:'I mix up P(A|B) and P(B|A) when I read a problem.',when:{kind:'slot',off:2,from:'18:00',to:'19:00'},format:'online',lang:['kz','ru','en'],priority:'standard',anon:true,who:'1st-year student',tg:'@bayes_help',agoMin:300},
+ {id:'r108',offer:0,course:'linalg',topic:'Eigenvectors: what do they mean geometrically?',details:'I can compute them but have no picture in my head.',when:{kind:'slot',off:1,from:'11:00',to:'12:00'},format:'online',lang:['en'],priority:'standard',anon:true,who:'2nd-year student',tg:'@eigen_q',agoMin:400}
 ];
 
 /* ---------- storage ---------- */
@@ -386,6 +386,12 @@ function slotPicker(prefix,days){const first=days.find(o=>slotTimes(o).length);c
 function wirePicker(root,prefix){root.addEventListener('change',e=>{if(e.target.name===prefix+'Day'){const cur=(root.querySelector('input[name='+prefix+'Time]:checked')||{}).value;document.getElementById(prefix+'-times').innerHTML=timeGrid(prefix+'Time',+e.target.value,cur)}})}
 function coursePicker(sel){return'<div class="coursepick"><div class="searchwrap">'+ic('search')+'<input class="input" id="nr-csearch" type="search" placeholder="Search: calculus, SQL, Java…" autocomplete="off" aria-label="Search courses"></div><div class="seg" id="nr-courses" role="radiogroup" aria-label="Course">'+COURSES.map(c=>'<label data-k="'+esc((c.name+' '+(KW[c.id]||'')).toLowerCase())+'"><input type="radio" name="course" value="'+c.id+'"'+(c.id===sel?' checked':'')+'><span>'+esc(c.name)+'</span></label>').join('')+'</div><p class="hint" id="nr-nocourse" hidden>No course matches. Try a shorter word.</p></div>'}
 function gradeBtn(g,c,text){return'<button type="button" class="grade" data-act="gradeInfo" data-g="'+esc(g)+'" data-c="'+esc(c)+'" aria-label="Grade '+esc(g)+' in '+esc(CN[c]||c)+'. What does this mean?"><b>'+esc(g)+'</b>'+esc(text)+'<span class="q" aria-hidden="true">?</span></button>'}
+/* what the student would pay for one lesson: number in tenge, 0 = free only, undefined = asked before v1.3 */
+const OFFERS=[0,500,1000,1500,2000,3000],OFFER_MAX=50000;
+function money(n){return n.toLocaleString('en-US')+' ₸'}
+function hasOffer(r){return typeof r.offer==='number'}
+function offerChip(r){return hasOffer(r)?'<span class="chip '+(r.offer?'good':'')+'">'+(r.offer?'Offers '+money(r.offer):'Free lesson')+'</span>':''}
+function offerNote(r){return !hasOffer(r)?'':r.offer?'The student would pay '+money(r.offer)+' for this lesson. No money is charged during the pilot.':'The student is asking for a free lesson.'}
 function first(n){return String(n||'').split(' ')[0]}
 function initials(n){return String(n||'?').split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase()}
 function avClass(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return'a'+(1+h%5)}
@@ -512,7 +518,7 @@ function reqCard(r,mode){
  const st=statusChip(r);
  const who=r.mine?'You':(r.anon&&r.helper!=='me'?'Anonymous · '+esc(r.who.replace(/^.*?,\s*/,'')):esc(r.who));
  return '<a class="card req" href="#req-'+r.id+'">'
- +'<div class="row" style="justify-content:space-between"><div class="chips">'+courseChip(r.course)+(r.priority==='express'?'<span class="chip express">'+ic('bolt','fill')+'Express</span>':'')+'</div>'+st+'</div>'
+ +'<div class="row" style="justify-content:space-between"><div class="chips">'+courseChip(r.course)+(r.priority==='express'?'<span class="chip express">'+ic('bolt','fill')+'Express</span>':'')+offerChip(r)+'</div>'+st+'</div>'
  +'<div class="req-topic"><span class="hl">'+esc(r.topic)+'</span></div>'
  +(r.details?'<div class="req-details">'+esc(r.details)+'</div>':'')
  +'<div class="meta"><span>'+ic('clock')+esc(whenLabel(r.when))+'</span><span>'+ic(r.format==='online'?'video':'pin')+(r.format==='online'?'Online':'On campus')+'</span><span>'+ic('globe')+r.lang.map(l=>l.toUpperCase()).join(' · ')+'</span></div>'
@@ -626,6 +632,9 @@ V.new=()=>{
  +'<div class="stack" id="nr-slot" hidden>'+slotPicker('nr',[0,1,2,3,4,5,6])+'<span class="lbl">Length</span><div class="seg" role="radiogroup" aria-label="Length">'+[[30,'30 min'],[45,'45 min'],[60,'1 hour']].map(x=>'<label><input type="radio" name="dur" value="'+x[0]+'"'+(x[0]===60?' checked':'')+'><span>'+x[1]+'</span></label>').join('')+'</div></div></fieldset>'
  +'<fieldset class="field"><legend>Where?</legend><div class="seg"><label><input type="radio" name="format" value="online" checked><span>'+ic('video')+'Online</span></label><label><input type="radio" name="format" value="campus"><span>'+ic('pin')+'On campus</span></label></div></fieldset>'
  +'<fieldset class="field"><legend>Language</legend>'+langChecks(me.lang,'lang')+'</fieldset>'
+ +'<fieldset class="field"><legend>How much would you pay for this lesson?</legend><div class="seg" role="radiogroup" aria-label="Price for one lesson">'+OFFERS.map(o=>'<label><input type="radio" name="offer" value="'+o+'"><span>'+(o?money(o):'Only if free')+'</span></label>').join('')+'<label><input type="radio" name="offer" value="other"><span>Other amount</span></label></div>'
+ +'<div id="nr-offer-other" hidden><input class="input" id="nr-offer" name="offerOther" type="number" inputmode="numeric" min="0" max="'+OFFER_MAX+'" step="1" placeholder="Amount in ₸" aria-label="Your price in tenge" style="max-width:200px"></div>'
+ +'<span class="hint">Helpers see this price. No money is charged during the pilot, so answer honestly.</span></fieldset>'
  +'<fieldset class="field"><legend>Priority</legend>'
  +'<label class="opt"><input type="radio" name="priority" value="standard" checked><span class="t">Standard <span class="chip good">Free</span></span><span class="d">Helpers usually reply within a few hours.</span></label>'
  +'<label class="opt"><input type="radio" name="priority" value="express"><span class="t">Express '+ic('bolt','fill')+'<span class="chip express">990 ₸ · free in pilot</span></span><span class="d">Shown first to fast-replying helpers. Reply within 1 hour.</span></label></fieldset>'
@@ -639,7 +648,7 @@ AR.new=()=>{
  const f=document.querySelector('form[data-form="nr"]');
  const topics=()=>{const c=(f.querySelector('input[name=course]:checked')||{}).value;document.getElementById('nr-topics').innerHTML=c&&TOPICS[c]?'<span class="hint">Common topics:</span>'+TOPICS[c].map(t=>'<button type="button" data-act="pickTopic" data-t="'+esc(t)+'">'+esc(t)+'</button>').join(''):''};
  topics();
- f.addEventListener('change',e=>{if(e.target.name==='when')document.getElementById('nr-slot').hidden=e.target.value!=='slot';if(e.target.name==='course')topics()});
+ f.addEventListener('change',e=>{if(e.target.name==='when')document.getElementById('nr-slot').hidden=e.target.value!=='slot';if(e.target.name==='course')topics();if(e.target.name==='offer'){const o=e.target.value==='other';document.getElementById('nr-offer-other').hidden=!o;if(o)document.getElementById('nr-offer').focus()}});
  wirePicker(f,'nr');
  const s=document.getElementById('nr-csearch');
  const filter=()=>{const q=s.value.trim().toLowerCase();let n=0,last=null;document.querySelectorAll('#nr-courses label').forEach(l=>{const ok=!q||q.split(/\s+/).every(w=>l.dataset.k.includes(w));l.hidden=!ok;if(ok){n++;last=l}});document.getElementById('nr-nocourse').hidden=n>0;return n===1?last:null};
@@ -681,6 +690,7 @@ function reqMine(r){
   +'<p class="quote">'+esc(r.msg)+'</p>'
   +'<dl class="kv"><dt>When</dt><dd>'+esc(whenLabel(r.when.kind==='asap'?{kind:'slot',off:0,from:addMin(clock(r.acceptedAt),30)}:r.when))+'</dd><dt>Where</dt><dd>'+(r.format==='online'?'Online (Google Meet)':'On campus, library 2nd floor')+'</dd></dl>'
   +'<div class="contact">'+ic('send')+'<code>'+esc(h.tg)+'</code><span class="grow"></span><button class="btn sm soft" data-act="copy" data-text="'+esc(h.tg)+'">'+ic('copy')+'Copy</button></div>'
+  +'<p class="small muted">After you meet, tap “We had the session”. The review opens right away.</p>'
   +'<div class="row"><button class="btn primary" data-act="markDone" data-r="'+r.id+'">'+ic('check')+'We had the session</button><button class="btn ghost" data-act="report" data-r="'+r.id+'">'+ic('flag')+'Report a problem</button></div></div>';
  if(r.status==='completed')action=reviewForm(r,h);
  if(r.status==='reviewed'&&r.myReview)action='<div class="card stack"><h3>Your review of '+esc(first(h.name))+'</h3><div class="stars">'+'★'.repeat(r.myReview.s)+'</div>'+(r.myReview.text?'<p class="quote">'+esc(r.myReview.text)+'</p>':'')+'<p class="small muted">'+(r.myReview.useful?'You found it useful.':'You said it wasn’t useful. Thanks for telling us.')+'</p><a class="btn soft" href="#new">Ask about another topic</a></div>';
@@ -706,6 +716,7 @@ function reqOther(r){
  let bar='';
  if(r.status==='open')action='<div class="card stack"><h3>Can you explain this?</h3>'
   +(canHelp?'<p class="small muted">You listed '+esc(CN[r.course])+' with grade '+esc(me.helps.find(x=>x.c===r.course).g)+'. The student will see that.</p>':'<p class="small muted">You haven’t listed '+esc(CN[r.course])+' in your profile. You can still accept if you know the topic well.</p>')
+  +(hasOffer(r)?'<p class="small"><b>'+offerNote(r)+'</b></p>':'')
   +'</div>',bar='<div class="actionbar"><div class="actionbar-in"><button class="btn accept xl block" data-act="openAccept" data-r="'+r.id+'">'+ic('hand')+'Accept this request</button></div></div>';
  if(r.status==='accepted'&&r.helper==='me')action='<div class="card stack"><div class="note good">'+ic('check')+'<span>You accepted this request. Message the student to confirm the details.</span></div>'
   +'<dl class="kv"><dt>Student</dt><dd>'+esc(r.who)+'</dd><dt>When</dt><dd>'+esc(r.meetAt||whenLabel(r.when))+'</dd><dt>Where</dt><dd>'+(r.format==='online'?'Online':'On campus')+'</dd></dl>'
@@ -770,7 +781,7 @@ V.me=()=>{
  +'<section class="stack"><h2>Badges</h2><div class="badges">'+BADGES.map(b=>{const has=(me.badges||[]).includes(b.id);return'<div class="badge'+(has?'':' locked')+'"><span class="bi">'+ic(has?'award':'lock')+'</span><span><b>'+b.name+'</b><span>'+b.desc+'</span></span></div>'}).join('')+'</div></section>'
  +'<section class="card stack"><div class="section-h"><h3>Top helpers this month</h3><span class="tiny muted">'+(myRank>-1?'You’re #'+(myRank+1):'Help once to join')+'</span></div><div class="lb">'+lb.slice(0,6).concat(myRank>5?[lb[myRank]]:[]).map((x)=>{const i=lb.indexOf(x);return'<div class="lb-row'+(x.me?' me':'')+'"><span class="rank">#'+(i+1)+'</span><span class="avatar '+avClass(x.id)+'">'+initials(x.name)+'</span><span style="min-width:0"><b class="small">'+esc(x.name)+'</b><span class="tiny muted" style="display:block">'+x.sessions+' sessions</span></span><span class="mono small">'+x.pts+' pts</span></div>'}).join('')+'</div><p class="tiny muted">Points: 20 per finished session, +10 for a 5★ review, +5 for accepting within an hour. The top 3 each month get a certificate of help hours.</p></section>'
  +'<section class="card stack"><h3>Privacy</h3><p class="small muted">We keep only what is needed to match you: name, SDU email, year, programme, languages and your requests. Your Telegram is shown only to people you are matched with.</p><button class="btn danger" data-act="deleteAccount">Delete my account</button></section>'
- +'<p class="foot">HelpMe MVP v1 · CSS 468 · Demo data, helper replies are simulated · <a href="#research">Research panel</a></p>';
+ +'<p class="foot">HelpMe MVP v1.3 · CSS 468 · Demo data, helper replies are simulated · <a href="#research">Research panel</a></p>';
 };
 
 V.research=()=>{
@@ -782,21 +793,37 @@ V.research=()=>{
  +(LOG.session?'<div class="note good">'+ic('chart')+'<span>Recording as <b class="mono">'+esc(LOG.session)+'</b>. Hand the device to the tester.</span></div><button class="btn ghost" data-act="endSession">End session</button>'
   :'<form class="form" data-form="rs" novalidate><div class="field"><label for="rs-code">Tester code</label><input class="input mono" id="rs-code" name="code" maxlength="12" placeholder="e.g. T1" style="max-width:200px"><span class="hint">Use a code, not the tester’s name.</span></div><label class="check"><input type="checkbox" name="reset" checked><span>Reset the app to a fresh start (recommended for each tester)</span></label><button class="btn primary" type="submit">Start session</button></form>')
  +'</section>'
- +'<section class="stack"><h2>Task times</h2><p class="small muted">Seconds from opening a screen to finishing the task. “—” means the tester didn’t finish it.</p><div class="tablewrap"><table><thead><tr><th>Tester</th><th>Sign up</th><th>Post request</th><th>Choose helper</th><th>Accept (helper)</th><th>Review</th><th>Form errors</th><th>Express</th><th>Ease 1–7</th></tr></thead><tbody>'
- +(sum.length?sum.map(x=>'<tr><td class="mono">'+esc(x.s||'(none)')+'</td><td>'+sec(x.signup)+'</td><td>'+sec(x.post)+'</td><td>'+sec(x.choose)+'</td><td>'+sec(x.accept)+'</td><td>'+sec(x.review)+'</td><td>'+x.errors+'</td><td>'+(x.express?'yes':'no')+'</td><td>'+(x.seq==null?'—':x.seq)+'</td></tr>').join(''):'<tr><td colspan="9" class="muted">No sessions yet.</td></tr>')
+ +'<section class="stack"><h2>Task times</h2><p class="small muted">Seconds from opening a screen to finishing the task. “—” means the tester didn’t finish it.</p><div class="tablewrap"><table><thead><tr><th>Tester</th><th>Sign up</th><th>Post request</th><th>Choose helper</th><th>Accept (helper)</th><th>Review</th><th>Form errors</th><th>Express</th><th>Would pay</th><th>Ease 1–7</th></tr></thead><tbody>'
+ +(sum.length?sum.map(x=>'<tr><td class="mono">'+esc(x.s||'(none)')+'</td><td>'+sec(x.signup)+'</td><td>'+sec(x.post)+'</td><td>'+sec(x.choose)+'</td><td>'+sec(x.accept)+'</td><td>'+sec(x.review)+'</td><td>'+x.errors+'</td><td>'+(x.express?'yes':'no')+'</td><td>'+(x.offer==null?'—':x.offer?money(x.offer):'free only')+'</td><td>'+(x.seq==null?'—':x.seq)+'</td></tr>').join(''):'<tr><td colspan="10" class="muted">No sessions yet.</td></tr>')
  +'</tbody></table></div></section>'
+ +priceSection(sum)
  +'<section class="stack"><div class="section-h"><h2>Event log</h2><span class="tiny muted">'+LOG.events.length+' events</span></div><div class="row"><button class="btn soft sm" data-act="copyCSV">'+ic('copy')+'Copy CSV</button><button class="btn soft sm" data-act="dlCSV">Download CSV</button><button class="btn danger sm" data-act="clearLog">Clear log</button><button class="btn danger sm" data-act="resetApp">Reset app data</button></div>'
  +'<textarea class="input mono" id="csvbox" hidden readonly style="min-height:140px;font-size:12px"></textarea>'
  +'<div class="tablewrap"><table><thead><tr><th>Time</th><th>Tester</th><th>Event</th><th>Details</th></tr></thead><tbody>'
  +(evs.length?evs.map(e=>'<tr><td class="mono">'+clock(e.t)+'</td><td class="mono">'+esc(e.s)+'</td><td>'+esc(e.type)+'</td><td class="wrap mono">'+esc(JSON.stringify(e.d))+'</td></tr>').join(''):'<tr><td colspan="4" class="muted">No events yet.</td></tr>')
  +'</tbody></table></div></section>';
 };
+function priceStats(sum){
+ const v=sum.map(x=>x.offer).filter(x=>x!=null).sort((a,b)=>a-b),n=v.length;if(!n)return null;
+ return{n,median:n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2,payers:v.filter(x=>x>0).length,
+  curve:OFFERS.filter(Boolean).map(p=>{const k=v.filter(x=>x>=p).length;return{p,k,rev:Math.round(p*k/n*100)}})};
+}
+function priceSection(sum){
+ const st=priceStats(sum);const head='<section class="stack"><h2>What students would pay</h2>';
+ if(!st)return head+'<div class="empty">No prices yet. They appear when a tester with a code posts a request.</div></section>';
+ const best=Math.max(...st.curve.map(c=>c.rev));
+ return head+'<p class="small muted">One answer per tester code: the price in their latest request. These are stated prices, not payments.</p>'
+ +'<div class="stats"><div class="stat"><b>'+st.n+'</b><span>testers answered</span></div><div class="stat"><b>'+money(st.median)+'</b><span>median price</span></div><div class="stat"><b>'+st.payers+' of '+st.n+'</b><span>would pay something</span></div></div>'
+ +'<div class="tablewrap"><table><thead><tr><th>Lesson price</th><th>Would pay it</th><th>Share</th><th>Revenue per 100 lessons asked</th></tr></thead><tbody>'
+ +st.curve.map(c=>'<tr><td>'+money(c.p)+'</td><td>'+c.k+' of '+st.n+'</td><td>'+Math.round(c.k/st.n*100)+'%</td><td>'+money(c.rev)+(best&&c.rev===best?' <span class="chip good">highest</span>':'')+'</td></tr>').join('')
+ +'</tbody></table></div>'+(st.n<30?'<p class="small muted">Small sample: fewer than 30 testers. Use it as a direction, not proof.</p>':'')+'</section>';
+}
 function summarize(){
  const by={};LOG.events.forEach(e=>{(by[e.s]=by[e.s]||[]).push(e)});
  return Object.keys(by).filter(s=>s).map(s=>{const ev=by[s];
   const dur=(a,b)=>{const i=ev.findIndex(x=>x.type===a);if(i<0)return null;const j=ev.findIndex((x,k)=>k>i&&x.type===b);return j<0?null:Math.round((ev[j].t-ev[i].t)/1000)};
-  const seq=ev.find(x=>x.type==='seq_answer');
-  return{s,signup:dur('signup_start','signup_complete'),post:dur('request_form_open','request_posted'),choose:dur('match_view','helper_invited'),accept:dur('board_open','request_accepted'),review:dur('review_open','review_submitted'),errors:ev.filter(x=>x.type==='form_error').length,express:ev.some(x=>x.type==='request_posted'&&x.d.priority==='express'),seq:seq?seq.d.value:null}});
+  const seq=ev.find(x=>x.type==='seq_answer');const priced=ev.filter(x=>x.type==='request_posted'&&typeof x.d.offer==='number').pop();
+  return{s,signup:dur('signup_start','signup_complete'),post:dur('request_form_open','request_posted'),choose:dur('match_view','helper_invited'),accept:dur('board_open','request_accepted'),review:dur('review_open','review_submitted'),errors:ev.filter(x=>x.type==='form_error').length,express:ev.some(x=>x.type==='request_posted'&&x.d.priority==='express'),offer:priced?priced.d.offer:null,seq:seq?seq.d.value:null}});
 }
 function toCSV(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';return['time,tester,event,details'].concat(LOG.events.map(e=>[new Date(e.t).toISOString(),e.s,e.type,JSON.stringify(e.d)].map(q).join(','))).join('\n')}
 function notFound(){return'<a class="back" href="#home">'+ic('back')+'Back</a><div class="empty">This page doesn’t exist anymore.</div>'}
@@ -835,10 +862,15 @@ F.nr=f=>{
  if(!lang.length)return fail('nr-err','Pick at least one language.','nr','lang');
  let slot=null;
  if(when==='slot'){const d=f.querySelector('input[name=nrDay]:checked'),t=f.querySelector('input[name=nrTime]:checked');if(!d||!t)return fail('nr-err','Pick a day and a start time.','nr','time');const dur=+((f.querySelector('input[name=dur]:checked')||{}).value||60);slot={kind:'slot',date:isoDate(+d.value),from:t.value,to:addMin(t.value,dur)}}
+ const pick=(f.querySelector('input[name=offer]:checked')||{}).value,raw=pick==='other'?f.offerOther.value.trim():pick;
+ if(pick==null)return fail('nr-err','Choose how much you would pay for this lesson. “Only if free” is fine too.','nr','offer');
+ const offer=Number(raw);const badOffer=raw===''||!Number.isInteger(offer)||offer<0||offer>OFFER_MAX;
+ f.offerOther.classList.toggle('bad',badOffer);
+ if(badOffer)return fail('nr-err','Enter a whole amount from 0 to '+money(OFFER_MAX)+'.','nr','offer');
  if(!f.honest.checked)return fail('nr-err','Please confirm you’re asking for an explanation, not for graded work to be done.','nr','honest');
- const r={id:uid('r'),mine:true,course,topic,details,when:when==='asap'?{kind:'asap'}:slot,format:f.querySelector('input[name=format]:checked').value,lang,priority:f.querySelector('input[name=priority]:checked').value,anon:f.anon.checked,status:'open',createdAt:Date.now()};
+ const r={id:uid('r'),mine:true,course,topic,details,when:when==='asap'?{kind:'asap'}:slot,format:f.querySelector('input[name=format]:checked').value,lang,priority:f.querySelector('input[name=priority]:checked').value,offer,anon:f.anon.checked,status:'open',createdAt:Date.now()};
  S.requests.unshift(r);commit();
- track('request_posted',{req:r.id,course,priority:r.priority,anon:r.anon,when:when,format:r.format,details_len:details.length});
+ track('request_posted',{req:r.id,course,priority:r.priority,offer,lesson_min:when==='slot'?+((f.querySelector('input[name=dur]:checked')||{}).value||60):null,anon:r.anon,when:when,format:r.format,details_len:details.length});
  go('match-'+r.id);
 };
 F.review=f=>{
@@ -890,7 +922,7 @@ ACT.report=el=>{openModal('<h2>Report a problem</h2><p class="small muted">The H
 ACT.sendReport=el=>{track('report',{req:el.dataset.r,why:el.dataset.why});closeModal();toast('Report sent to the HelpMe team')};
 ACT.openAccept=el=>{
  const r=R(el.dataset.r);
- openModal('<form class="form" data-form="accept" data-r="'+r.id+'" novalidate><div><span class="eyebrow">Accept request</span><h2><span class="hl">'+esc(r.topic)+'</span></h2><p class="small muted">'+esc(CN[r.course])+'</p></div>'
+ openModal('<form class="form" data-form="accept" data-r="'+r.id+'" novalidate><div><span class="eyebrow">Accept request</span><h2><span class="hl">'+esc(r.topic)+'</span></h2><p class="small muted">'+esc(CN[r.course])+'</p>'+(hasOffer(r)?'<p class="small">'+offerNote(r)+'</p>':'')+'</div>'
  +'<fieldset class="field"><legend>When will you meet?</legend><label class="opt"><input type="radio" name="t" value="asked" checked><span class="t">'+esc(whenLabel(r.when))+'</span><span class="d">The time the student asked for</span></label><label class="opt"><input type="radio" name="t" value="other"><span class="t">Suggest another time</span><span class="d">Choose a day and a start time</span></label><div id="ac-slot" hidden>'+slotPicker('ac',[0,1,2])+'</div></fieldset>'
  +'<label class="check"><input type="checkbox" name="honest"><span>I’ll explain the concept and won’t do graded work for the student.</span></label><div class="err" id="ac-err" hidden></div>'
  +'<div class="row"><button class="btn accept xl" type="submit">'+ic('check')+'Accept request</button><button class="btn ghost lg" type="button" data-act="close">Cancel</button></div></form>');
@@ -946,7 +978,7 @@ const SHOT=(function(){try{return new URLSearchParams(location.search).get('shot
 if(SHOT){
  document.documentElement.setAttribute('data-theme','light');
  S=seed();S.me={name:'Alikhan N.',email:'demo.student@stu.sdu.edu.kz',year:2,major:'Computer Science',lang:['ru','en'],tg:'@alikhan_demo',helps:[{c:'calc',g:'A'},{c:'web',g:'A-'}],points:0,sessions:0,badges:[],joinedAt:Date.now(),demo:true};
- const r={id:'rshot',mine:true,course:'algo',topic:'Recursion: how the call stack works',details:'I understand the base case but get lost when the function calls itself twice.',when:{kind:'slot',date:isoDate(0),from:'19:00',to:'20:00'},format:'online',lang:['ru','en'],priority:'standard',anon:false,status:'open',createdAt:Date.now()-4*MIN};
+ const r={id:'rshot',mine:true,course:'algo',topic:'Recursion: how the call stack works',details:'I understand the base case but get lost when the function calls itself twice.',when:{kind:'slot',date:isoDate(0),from:'19:00',to:'20:00'},format:'online',lang:['ru','en'],priority:'standard',offer:1000,anon:false,status:'open',createdAt:Date.now()-4*MIN};
  if(SHOT==='req'){r.status='accepted';r.helper='h1';r.acceptedAt=Date.now()-2*MIN;r.msg='Hi! I passed Algorithms & Data Structures with A. I’ll send a Google Meet link in Telegram before we start.'}
  S.requests.unshift(r);if(SHOT==='welcome')S.me=null;
  history.replaceState(null,'','#'+({home:'home',new:'new',match:'match-rshot',req:'req-rshot',board:'board',helper:'helper-h1',welcome:'welcome'}[SHOT]||'home'));
