@@ -150,18 +150,21 @@ main.notabs{padding-block:20px calc(40px + env(safe-area-inset-bottom,0px))}
 /* forms */
 .form{display:flex;flex-direction:column;gap:18px}
 .field{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0;min-width:0}
-.field > label,.field > legend{font-weight:600;font-size:14px;padding:0}
+.field > label:not(.opt),.field > legend{font-weight:600;font-size:14px;padding:0}
+.field > legend{margin-bottom:8px}
+.field > .opt + .opt{margin-top:2px}
+.field > .opt + [id$="-slot"],.field > .seg + [id$="-slot"]{margin-top:10px}
 .hint{font-size:12.5px;color:var(--muted)}
 .input,select.input,textarea.input{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:15px}
 textarea.input{min-height:92px;resize:vertical;line-height:1.45}
 .input:focus{outline:2px solid var(--primary);outline-offset:0;border-color:var(--primary)}
 .input.bad{border-color:var(--bad)}
 .err{color:var(--bad);font-size:13px;font-weight:600}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.seg span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
+.seg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
 .seg input:checked + span{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-text)}
 .seg input:focus-visible + span{outline:2px solid var(--primary);outline-offset:2px}
 .opt{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--surface);align-items:start}
@@ -253,7 +256,7 @@ main.withbar{padding-block:20px calc(180px + env(safe-area-inset-bottom,0px))}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .badge{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
 .badge .bi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--mark);color:var(--mark-ink);flex:none}
-.badge.locked{opacity:.55}
+.badge.locked{opacity:.8}
 .badge.locked .bi{background:var(--surface-2);color:var(--muted)}
 .badge b{font-size:13px;display:block}
 .badge span{font-size:11.5px;color:var(--muted);display:block;line-height:1.3}
@@ -287,6 +290,20 @@ td.wrap{white-space:normal;min-width:220px;color:var(--muted)}
 .scale button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer;font-family:var(--f-mono)}
 .scale button:hover{border-color:var(--primary);background:var(--primary-soft)}
 .foot{font-size:12px;color:var(--muted);text-align:center;padding-top:4px}
+.chips .status{margin-left:auto}
+.head{display:flex;flex-direction:column;gap:6px}
+.sheet-actions{position:sticky;bottom:-20px;z-index:1;display:flex;gap:10px;margin:0 -20px -20px;padding:12px 20px 20px;background:var(--surface);border-top:1px solid var(--line)}
+.sheet-actions .btn{min-height:52px;font-size:16px;border-radius:14px}
+.sheet-actions .accept{flex:1;box-shadow:none}
+@media (max-width:600px){
+ .seg.slide{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:3px 16px;scroll-padding-inline:16px}
+ .seg.slide::-webkit-scrollbar{display:none}
+ .seg.slide label{flex:none}
+ .row > .btn:not(.sm){flex:1 1 auto}
+ .chips .status{margin-left:0}
+ .stat b{font-size:18px}
+ #nr-courses{gap:6px} #nr-courses span{padding:0 11px;font-size:13.5px}
+}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -382,7 +399,7 @@ function nextHour(){const d=new Date();let h=d.getHours()+1;if(h>21)h=21;if(h<9)
 function slotTimes(off){const out=[];const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();for(let m=9*60;m<=22*60;m+=30){if(off===0&&m<=nowMin+15)continue;out.push(pad(Math.floor(m/60))+':'+pad(m%60))}return out}
 function dayName(off){return off===0?'Today':off===1?'Tomorrow':dayLabel(isoDate(off))}
 function timeGrid(name,off,sel){const ts=slotTimes(off);if(!ts.length)return'<p class="hint">No times left today. Pick another day.</p>';const s=ts.includes(sel)?sel:ts[0];return'<div class="timegrid" role="radiogroup" aria-label="Start time">'+ts.map(t=>'<label><input type="radio" name="'+name+'" value="'+t+'"'+(t===s?' checked':'')+'><span>'+t+'</span></label>').join('')+'</div>'}
-function slotPicker(prefix,days){const first=days.find(o=>slotTimes(o).length);const d0=first==null?days[0]:first;return'<div class="picker"><span class="lbl">Day</span><div class="seg" role="radiogroup" aria-label="Day">'+days.map(o=>'<label><input type="radio" name="'+prefix+'Day" value="'+o+'"'+(o===d0?' checked':'')+'><span>'+esc(dayName(o))+'</span></label>').join('')+'</div><span class="lbl">Start time</span><div id="'+prefix+'-times">'+timeGrid(prefix+'Time',d0,'')+'</div></div>'}
+function slotPicker(prefix,days){const first=days.find(o=>slotTimes(o).length);const d0=first==null?days[0]:first;return'<div class="picker"><span class="lbl">Day</span><div class="seg slide" role="radiogroup" aria-label="Day">'+days.map(o=>'<label><input type="radio" name="'+prefix+'Day" value="'+o+'"'+(o===d0?' checked':'')+'><span>'+esc(dayName(o))+'</span></label>').join('')+'</div><span class="lbl">Start time</span><div id="'+prefix+'-times">'+timeGrid(prefix+'Time',d0,'')+'</div></div>'}
 function wirePicker(root,prefix){root.addEventListener('change',e=>{if(e.target.name===prefix+'Day'){const cur=(root.querySelector('input[name='+prefix+'Time]:checked')||{}).value;document.getElementById(prefix+'-times').innerHTML=timeGrid(prefix+'Time',+e.target.value,cur)}})}
 function coursePicker(sel){return'<div class="coursepick"><div class="searchwrap">'+ic('search')+'<input class="input" id="nr-csearch" type="search" placeholder="Search: calculus, SQL, Java…" autocomplete="off" aria-label="Search courses"></div><div class="seg" id="nr-courses" role="radiogroup" aria-label="Course">'+COURSES.map(c=>'<label data-k="'+esc((c.name+' '+(KW[c.id]||'')).toLowerCase())+'"><input type="radio" name="course" value="'+c.id+'"'+(c.id===sel?' checked':'')+'><span>'+esc(c.name)+'</span></label>').join('')+'</div><p class="hint" id="nr-nocourse" hidden>No course matches. Try a shorter word.</p></div>'}
 function gradeBtn(g,c,text){return'<button type="button" class="grade" data-act="gradeInfo" data-g="'+esc(g)+'" data-c="'+esc(c)+'" aria-label="Grade '+esc(g)+' in '+esc(CN[c]||c)+'. What does this mean?"><b>'+esc(g)+'</b>'+esc(text)+'<span class="q" aria-hidden="true">?</span></button>'}
@@ -518,7 +535,7 @@ function reqCard(r,mode){
  const st=statusChip(r);
  const who=r.mine?'You':(r.anon&&r.helper!=='me'?'Anonymous · '+esc(r.who.replace(/^.*?,\s*/,'')):esc(r.who));
  return '<a class="card req" href="#req-'+r.id+'">'
- +'<div class="row" style="justify-content:space-between"><div class="chips">'+courseChip(r.course)+(r.priority==='express'?'<span class="chip express">'+ic('bolt','fill')+'Express</span>':'')+offerChip(r)+'</div>'+st+'</div>'
+ +'<div class="chips">'+courseChip(r.course)+(r.priority==='express'?'<span class="chip express">'+ic('bolt','fill')+'Express</span>':'')+offerChip(r)+st+'</div>'
  +'<div class="req-topic"><span class="hl">'+esc(r.topic)+'</span></div>'
  +(r.details?'<div class="req-details">'+esc(r.details)+'</div>':'')
  +'<div class="meta"><span>'+ic('clock')+esc(whenLabel(r.when))+'</span><span>'+ic(r.format==='online'?'video':'pin')+(r.format==='online'?'Online':'On campus')+'</span><span>'+ic('globe')+r.lang.map(l=>l.toUpperCase()).join(' · ')+'</span></div>'
@@ -698,7 +715,7 @@ function reqMine(r){
  return '<a class="back" href="#home">'+ic('back')+'Back</a>'+reqCard(r)+action+'<section class="card flat stack"><h3>Progress</h3>'+timeline(r)+'</section>';
 }
 function reviewForm(r,h){
- return '<form class="card form" data-form="review" data-r="'+r.id+'" data-nolive novalidate><div><h2>How was the session with '+esc(first(h.name))+'?</h2><p class="small muted">Your review helps the next student choose a helper.</p></div>'
+ return '<form class="card form" data-form="review" data-r="'+r.id+'" data-nolive novalidate><div class="head"><h2>How was the session with '+esc(first(h.name))+'?</h2><p class="small muted">Your review helps the next student choose a helper.</p></div>'
  +'<fieldset class="field"><legend>Rating</legend><div class="starpick" id="starpick">'+[1,2,3,4,5].map(i=>'<label data-v="'+i+'"><input type="radio" name="stars" value="'+i+'" aria-label="'+i+' star'+(i>1?'s':'')+'">'+ic('star','fill')+'</label>').join('')+'</div></fieldset>'
  +'<fieldset class="field"><legend>Did the explanation help you understand the topic?</legend><div class="seg"><label><input type="radio" name="useful" value="yes"><span>Yes</span></label><label><input type="radio" name="useful" value="partly"><span>Partly</span></label><label><input type="radio" name="useful" value="no"><span>No</span></label></div></fieldset>'
  +'<fieldset class="field"><legend>What was good? <span class="muted" style="font-weight:500">(optional)</span></legend><div class="seg">'+['Clear explanation','Patient','On time','Used examples'].map(t=>'<label><input type="checkbox" name="tags" value="'+t+'"><span>'+t+'</span></label>').join('')+'</div></fieldset>'
@@ -739,7 +756,7 @@ V.board=()=>{
  const fcs=[...new Set(S.requests.filter(r=>!r.mine&&r.status==='open').map(r=>r.course))];
  return '<div class="pagehead"><h1 class="h-page">Help others</h1><p class="muted">Open requests from SDU students. Accept one you can explain.</p></div>'
  +(mc.length?'<div class="note">'+ic('award')+'<span>You help with: <b>'+mc.map(c=>esc(CN[c])).join(', ')+'</b>. <a href="#me">Edit</a></span></div>':'<div class="note warn">'+ic('info')+'<span>Add the courses you can help with, and we’ll show matching requests first. <a href="#me" data-act="editHelps">Add courses</a></span></div>')
- +'<div class="seg" role="group" aria-label="Filter requests">'
+ +'<div class="seg slide" id="bf" role="group" aria-label="Filter requests">'
  +(mc.length?'<label><input type="radio" name="bf" value="mine"'+(filt==='mine'?' checked':'')+' data-act="bf"><span>My courses</span></label>':'')
  +'<label><input type="radio" name="bf" value="all"'+(filt==='all'||(!mc.length&&filt==='mine')?' checked':'')+' data-act="bf"><span>All</span></label>'
  +fcs.map(c=>'<label><input type="radio" name="bf" value="'+c+'"'+(filt===c?' checked':'')+' data-act="bf"><span>'+esc(CN[c])+'</span></label>').join('')+'</div>'
@@ -747,6 +764,7 @@ V.board=()=>{
 };
 let BF='mine';
 A.board=()=>{track('board_open')};
+AR.board=()=>{const b=document.getElementById('bf'),c=b.querySelector('input:checked');if(c)b.scrollLeft=c.parentElement.offsetLeft-b.offsetLeft-16};
 
 V.helper=id=>{
  const h=H(id);if(!h)return notFound();
@@ -781,7 +799,7 @@ V.me=()=>{
  +'<section class="stack"><h2>Badges</h2><div class="badges">'+BADGES.map(b=>{const has=(me.badges||[]).includes(b.id);return'<div class="badge'+(has?'':' locked')+'"><span class="bi">'+ic(has?'award':'lock')+'</span><span><b>'+b.name+'</b><span>'+b.desc+'</span></span></div>'}).join('')+'</div></section>'
  +'<section class="card stack"><div class="section-h"><h3>Top helpers this month</h3><span class="tiny muted">'+(myRank>-1?'You’re #'+(myRank+1):'Help once to join')+'</span></div><div class="lb">'+lb.slice(0,6).concat(myRank>5?[lb[myRank]]:[]).map((x)=>{const i=lb.indexOf(x);return'<div class="lb-row'+(x.me?' me':'')+'"><span class="rank">#'+(i+1)+'</span><span class="avatar '+avClass(x.id)+'">'+initials(x.name)+'</span><span style="min-width:0"><b class="small">'+esc(x.name)+'</b><span class="tiny muted" style="display:block">'+x.sessions+' sessions</span></span><span class="mono small">'+x.pts+' pts</span></div>'}).join('')+'</div><p class="tiny muted">Points: 20 per finished session, +10 for a 5★ review, +5 for accepting within an hour. The top 3 each month get a certificate of help hours.</p></section>'
  +'<section class="card stack"><h3>Privacy</h3><p class="small muted">We keep only what is needed to match you: name, SDU email, year, programme, languages and your requests. Your Telegram is shown only to people you are matched with.</p><button class="btn danger" data-act="deleteAccount">Delete my account</button></section>'
- +'<p class="foot">HelpMe MVP v1.3 · CSS 468 · Demo data, helper replies are simulated · <a href="#research">Research panel</a></p>';
+ +'<p class="foot">HelpMe MVP v1.3.1 · CSS 468 · Demo data, helper replies are simulated · <a href="#research">Research panel</a></p>';
 };
 
 V.research=()=>{
@@ -922,10 +940,10 @@ ACT.report=el=>{openModal('<h2>Report a problem</h2><p class="small muted">The H
 ACT.sendReport=el=>{track('report',{req:el.dataset.r,why:el.dataset.why});closeModal();toast('Report sent to the HelpMe team')};
 ACT.openAccept=el=>{
  const r=R(el.dataset.r);
- openModal('<form class="form" data-form="accept" data-r="'+r.id+'" novalidate><div><span class="eyebrow">Accept request</span><h2><span class="hl">'+esc(r.topic)+'</span></h2><p class="small muted">'+esc(CN[r.course])+'</p>'+(hasOffer(r)?'<p class="small">'+offerNote(r)+'</p>':'')+'</div>'
+ openModal('<form class="form" data-form="accept" data-r="'+r.id+'" novalidate><div class="head"><span class="eyebrow">Accept request</span><h2><span class="hl">'+esc(r.topic)+'</span></h2><p class="small muted">'+esc(CN[r.course])+'</p>'+(hasOffer(r)?'<p class="small">'+offerNote(r)+'</p>':'')+'</div>'
  +'<fieldset class="field"><legend>When will you meet?</legend><label class="opt"><input type="radio" name="t" value="asked" checked><span class="t">'+esc(whenLabel(r.when))+'</span><span class="d">The time the student asked for</span></label><label class="opt"><input type="radio" name="t" value="other"><span class="t">Suggest another time</span><span class="d">Choose a day and a start time</span></label><div id="ac-slot" hidden>'+slotPicker('ac',[0,1,2])+'</div></fieldset>'
  +'<label class="check"><input type="checkbox" name="honest"><span>I’ll explain the concept and won’t do graded work for the student.</span></label><div class="err" id="ac-err" hidden></div>'
- +'<div class="row"><button class="btn accept xl" type="submit">'+ic('check')+'Accept request</button><button class="btn ghost lg" type="button" data-act="close">Cancel</button></div></form>');
+ +'<div class="sheet-actions"><button class="btn accept" type="submit">'+ic('check')+'Accept request</button><button class="btn ghost" type="button" data-act="close">Cancel</button></div></form>');
  const form=document.querySelector('#modal form');
  form.addEventListener('change',e=>{if(e.target.name==='t')document.getElementById('ac-slot').hidden=e.target.value!=='other'});
  wirePicker(form,'ac');
